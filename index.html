@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTrack - Premium Student Management System</title>
+    
+    <style>
+        /* Modern Reset Rules */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        /* Beautiful Gradient Workspace Background */
+        body {
+            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+            color: #334155;
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        /* Premium Header Architecture */
+        header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 35px 20px;
+            box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.15);
+            border-bottom: 3px solid #3b82f6;
+        }
+
+        header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            color: #93c5fd;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        /* Analytics Data Blocks */
+        .metrics-row {
+            max-width: 1200px;
+            margin: 30px auto 0 auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 25px;
+        }
+
+        .metric-card {
+            flex: 1;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .metric-card h4 {
+            color: #64748b;
+            font-size: 13px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            letter-spacing: 0.75px;
+        }
+
+        .metric-card p {
+            color: #1e3a8a;
+            font-size: 36px;
+            font-weight: 800;
+        }
+
+        /* Two-Column Grid Hub */
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 2fr; 
+            gap: 30px;
+        }
+
+        /* Dynamic Glassmorphism Content Panels */
+        .form-section, .table-section {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.07);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        h3 {
+            margin-bottom: 25px;
+            color: #0f172a;
+            font-size: 20px;
+            font-weight: 700;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 12px;
+        }
+
+        /* Input Form UI Framework */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #475569;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(29, 78, 216, 0.2);
+            transition: all 0.2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 15px -3px rgba(29, 78, 216, 0.3);
+        }
+
+        /* Active Record Directory Table Grid */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: #64748b;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            padding: 16px;
+            border-bottom: 2px solid #edf2f7;
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 14px;
+            color: #334155;
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        /* Interactive Delete Button Action UI */
+        .delete-btn {
+            background-color: #fee2e2;
+            color: #ef4444;
+            border: 1px solid #fca5a5;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+
+        .delete-btn:hover {
+            background-color: #ef4444;
+            color: white;
+            border-color: #ef4444;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🎓 EduTrack Dashboard</h1>
+        <p>Campus Student Record Analytics Directory</p>
+    </header>
+
+    <section class="metrics-row">
+        <div class="metric-card">
+            <h4>Total Enrolled Students</h4>
+            <p id="totalStudentsCount">0</p>
+        </div>
+        <div class="metric-card">
+            <h4>Class Average CGPA</h4>
+            <p id="averageCgpaCount">0.00</p>
+        </div>
+    </section>
+
+    <main class="dashboard-container">
+        
+        <section class="form-section">
+            <h3>Register New Student</h3>
+            <form id="studentForm">
+                <div class="form-group">
+                    <label for="studentName">Full Name</label>
+                    <input type="text" id="studentName" placeholder="e.g., Udayasree" required>
+                </div>
+                <div class="form-group">
+                    <label for="rollNumber">Roll Number</label>
+                    <input type="text" id="rollNumber" placeholder="e.g., AIML-204" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentGrade">Current Grade / CGPA</label>
+                    <input type="number" id="studentGrade" step="0.1" min="0" max="10" placeholder="e.g., 9.2" required>
+                </div>
+                <button type="submit" class="submit-btn">Add Student Record</button>
+            </form>
+        </section>
+
+        <section class="table-section">
+            <h3>Active Student Directory Matrix</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Roll Number</th>
+                            <th>Current CGPA</th>
+                            <th>Actions Interface</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTableBody">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
